@@ -26,7 +26,7 @@ function render(){
  const months=[...new Set(state.days.map(d=>d.date.slice(0,7)))].sort();$('month').textContent=month.replace('-',' 年 ')+' 月';$('prev').disabled=busy||!months.some(m=>m<month);$('next').disabled=busy||!months.some(m=>m>month);
  $('adminToggle').textContent=adminMode?'結束代排':'開啟代排';$('adminToggle').classList.toggle('primary',adminMode);$('adminNote').textContent=adminMode?'代排模式已開啟，點選日期右側「代排／修改」即可選擇員工。':'可直接替員工登記、變更或取消未過期值班。';
  const days=state.days.filter(d=>d.date.startsWith(month));$('total').textContent=days.length;$('empty').textContent=days.filter(d=>!d.name).length;$('mine').textContent=days.filter(d=>d.mine).length;
- $('deadline').textContent=days.length?(state.openRegistration?'不限登記期限・今天及未來假日皆可登記':'依目前後端登記設定'):'尚未建立當月班表';
+ $('deadline').textContent=days.length?(state.openRegistration?'每月25日前完成登記・不要拖拖刷刷，每日有人認領值班即可':'依目前後端登記設定'):'尚未建立當月班表';
  $('days').replaceChildren();if(!days.length)$('days').append(el('p','尚未建立班表','small'));
  for(const d of days){const row=el('div','','day'),date=el('div');date.append(el('div',d.date.slice(5).replace('-','/'),'date'),el('div','星期'+weekdays[new Date(d.date+'T00:00:00Z').getUTCDay()],'weekday'));const info=el('div');info.append(el('div',d.holiday,'holiday'),el('div',d.name||'尚未安排','name'+(!d.name?' empty':'')));row.append(date,info);
  if(state.isAdmin&&adminMode&&d.date>=state.today)row.append(button(d.name?'修改':'代排',()=>openAssign(d),'primary'));
