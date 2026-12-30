@@ -12,7 +12,10 @@
 <div class="foot">台中共用班表 · 每日一人 · 雙方同意後調班生效</div></main>
 <dialog id="swap"><h2>申請調班</h2><p id="swapDate"></p><label for="target">接班同事</label><select id="target"></select><label for="other">交換日期（選填）</label><select id="other"></select><div class="small">不選交換日期即為單純交接。原班表在對方同意前保持不變。</div><div class="actions"><button id="closeSwap">取消</button><button class="primary" id="submitSwap">送出申請</button></div></dialog>
 <script>
-const CONFIG={LIFF_ID:'請填入 LIFF ID',API_URL:'請填入 API URL'}; // GitHub Pages frontend; Worker URL recommended.
+const CONFIG = {
+  LIFF_ID: '2012589418-oP4szJ4d',
+  API_URL: 'https://yoka-in-duty.yokalife-tw.workers.dev/api'
+};
 const $=id=>document.getElementById(id);let state=null,month='',busy=false,selectedDate='';const weekdays=['日','一','二','三','四','五','六'];
 const el=(tag,txt='',cls='')=>{const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;return e};
 function msg(s=''){$('message').textContent=s}
